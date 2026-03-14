@@ -1,0 +1,650 @@
+
+zynos_quiz-2.html
+
+Page
+1
+/
+1
+100%
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zyno's Collections — Find Your Scent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{--bg:#06090F;--bg2:#0C1220;--text:#F2E8D8;--text-soft:#8A7A68;--text-mid:#C8B898;--gold:#D4A853;--gold-b:#F0C060;--gold-dim:rgba(212,168,83,0.12);--rose:#C85070;--terra:#D07040;--border:rgba(212,168,83,0.16);--bh:rgba(212,168,83,0.45);--card:rgba(12,18,32,0.9);--card2:rgba(20,30,50,0.95);--sel-bg:rgba(212,168,83,0.1);--sel:rgba(212,168,83,0.18);}
+[data-theme="light"]{--bg:#F8F2E8;--bg2:#EEE5D5;--text:#0C1220;--text-soft:#7A6850;--text-mid:#4A3A28;--gold:#A87820;--gold-b:#C89030;--gold-dim:rgba(168,120,32,0.1);--rose:#A03050;--terra:#B05828;--border:rgba(12,18,32,0.12);--bh:rgba(168,120,32,0.5);--card:rgba(255,255,255,0.85);--card2:rgba(255,255,255,0.98);--sel-bg:rgba(168,120,32,0.08);--sel:rgba(168,120,32,0.15);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+/* iOS Safari tap fix */
+a,button,input,select,textarea,[onclick],[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+button{touch-action:manipulation;}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .5s,color .5s}
+.atmo{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 50% at 20% 20%,rgba(212,168,83,.06) 0,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(200,80,112,.05) 0,transparent 55%)}
+[data-theme="light"] .atmo{background:radial-gradient(ellipse 60% 50% at 20% 20%,rgba(168,120,32,.05) 0,transparent 60%)}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+[data-theme="light"] .stars{display:none}
+.star{position:absolute;width:1.5px;height:1.5px;border-radius:50%;background:var(--gold);animation:twinkle var(--d,4s) var(--dl,0s) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.05}50%{opacity:.6}}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2rem;background:linear-gradient(to bottom,var(--bg) 60%,transparent);pointer-events:none}
+.logo{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:300;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;pointer-events:all}
+.tbtn{pointer-events:all;background:var(--card);border:1px solid var(--border);border-radius:40px;padding:.45rem 1.1rem;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:.58rem;font-weight:400;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;backdrop-filter:blur(16px);transition:all .3s}
+.tbtn:hover{border-color:var(--gold)}
+.screen{position:relative;z-index:1;min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:6rem 2rem 4rem}
+.screen.active{display:flex}
+/* WELCOME */
+.wline{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--gold));margin:0 auto 2.5rem;animation:gd 1s .3s both}
+@keyframes gd{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.wey{font-size:.65rem;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;font-weight:300;margin-bottom:2rem;animation:fu 1s .5s both}
+.wtitle{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,10vw,7rem);font-weight:300;line-height:.9;color:var(--text);text-align:center;margin-bottom:1rem;animation:fu 1s .7s both}
+.wtitle em{color:var(--gold);font-style:italic}
+.wsub{font-size:clamp(.55rem,1.2vw,.7rem);font-weight:200;letter-spacing:.5em;color:var(--text-soft);text-transform:uppercase;margin-bottom:3rem;animation:fu 1s .9s both}
+.wdesc{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2vw,1.25rem);font-weight:300;font-style:italic;color:var(--text-mid);text-align:center;max-width:520px;line-height:1.8;margin-bottom:3.5rem;animation:fu 1s 1.1s both}
+.wmeta{display:flex;align-items:center;gap:2rem;margin-bottom:3.5rem;animation:fu 1s 1.3s both}
+.mpill{font-size:.6rem;letter-spacing:.2em;color:var(--text-soft);text-transform:uppercase;border:1px solid var(--border);border-radius:30px;padding:.45rem 1rem}
+.msep{width:4px;height:4px;background:var(--gold);border-radius:50%;opacity:.4}
+.btnp{font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#06090F;background:linear-gradient(135deg,var(--gold-b),var(--gold));border:none;border-radius:4px;padding:1.1rem 3.5rem;cursor:pointer;transition:all .35s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;animation:fu 1s 1.5s both;box-shadow:0 8px 30px rgba(212,168,83,.25)}
+.btnp::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);opacity:0;transition:opacity .3s}
+.btnp:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 50px rgba(212,168,83,.4)}
+.btnp:hover::before{opacity:1}
+/* QUIZ */
+.qscreen{max-width:800px;width:100%;margin:0 auto;padding-top:7rem;padding-bottom:5rem}
+.shdr{text-align:center;margin-bottom:3rem;animation:fu .6s both}
+.snum{font-size:.58rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:.8rem}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,3.5rem);font-weight:300;color:var(--text);line-height:1}
+.stitle em{color:var(--gold);font-style:italic}
+.sdesc{font-size:.72rem;font-weight:300;color:var(--text-soft);margin-top:.8rem;letter-spacing:.05em}
+.prwrap{margin-bottom:3.5rem}
+.prlbls{display:flex;justify-content:space-between;margin-bottom:.6rem}
+.prslbl{font-size:.55rem;letter-spacing:.2em;color:var(--text-soft);text-transform:uppercase;padding:.2rem 0}
+.prslbl.done{color:var(--gold)}
+.prslbl.cur{color:var(--text)}
+.prtrack{height:2px;background:var(--border);border-radius:2px;overflow:hidden;position:relative}
+.prfill{height:100%;background:linear-gradient(to right,var(--gold),var(--gold-b));border-radius:2px;transition:width .6s cubic-bezier(.34,1.56,.64,1);position:relative}
+.prfill::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:8px;height:8px;background:var(--gold-b);border-radius:50%;box-shadow:0 0 12px rgba(240,192,96,.8)}
+.prpct{font-size:.55rem;letter-spacing:.2em;color:var(--gold);text-align:right;margin-top:.4rem}
+.qstage{position:relative;overflow:hidden;min-height:380px}
+.qcard{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:translateX(60px);transition:opacity .45s ease,transform .45s cubic-bezier(.25,.46,.45,.94);pointer-events:none}
+.qcard.active{opacity:1;transform:translateX(0);pointer-events:all;position:relative}
+.qcard.exl{opacity:0;transform:translateX(-60px);pointer-events:none}
+.qhdr{margin-bottom:2rem}
+.qnum{font-size:.55rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:.8rem}
+.qtxt{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,4vw,2.1rem);font-weight:300;color:var(--text);line-height:1.3}
+.qhint{font-size:.62rem;font-weight:300;color:var(--text-soft);margin-top:.6rem;font-style:italic}
+.ogrid{display:grid;gap:.75rem;margin-bottom:2rem}
+.ogrid.c2{grid-template-columns:1fr 1fr}
+.ogrid.c1{grid-template-columns:1fr}
+@media(max-width:600px){.ogrid.c2{grid-template-columns:1fr}}
+.opt{border:1px solid var(--border);border-radius:6px;padding:1.1rem 1.4rem;cursor:pointer;background:var(--card);transition:all .3s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:1rem;position:relative;overflow:hidden;backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+.opt::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .3s;border-radius:2px}
+.opt:hover{border-color:var(--bh);background:var(--card2);transform:translateX(4px)}
+.opt:hover::before,.opt.sel::before{transform:scaleY(1)}
+.opt.sel{border-color:var(--gold);background:var(--sel-bg);transform:translateX(4px)}
+.ochk{width:20px;height:20px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.opt.sel .ochk{background:var(--gold);border-color:var(--gold)}
+.ochkm{width:10px;height:6px;border-left:1.5px solid #06090F;border-bottom:1.5px solid #06090F;transform:rotate(-45deg) scale(0);transition:transform .2s;margin-top:-2px}
+.opt.sel .ochkm{transform:rotate(-45deg) scale(1)}
+.olbl{font-size:.8rem;font-weight:300;color:var(--text);line-height:1.4;flex:1}
+.diwrap{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+.dinput{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.2rem 1.4rem;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--text);width:100%;outline:none;transition:border-color .3s;cursor:pointer}
+.dinput:focus{border-color:var(--gold)}
+.sdet{font-family:'Cormorant Garamond',serif;font-size:.9rem;font-style:italic;color:var(--gold);text-align:center;padding:.8rem;border-top:1px solid var(--border);margin-top:.5rem;min-height:2.5rem;transition:opacity .4s}
+.bwrap{margin-bottom:2rem}
+.branges{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
+@media(max-width:480px){.branges{grid-template-columns:repeat(2,1fr)}}
+.bpill{border:1px solid var(--border);border-radius:30px;padding:.6rem .8rem;text-align:center;cursor:pointer;font-size:.7rem;color:var(--text-soft);font-weight:300;transition:all .3s;background:var(--card);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+.bpill:hover{border-color:var(--bh);color:var(--text)}
+.bpill.sel{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.bfree{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1rem 1.2rem;transition:border-color .3s}
+.bfree:focus-within{border-color:var(--gold)}
+.bcurr{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold)}
+.binput{background:transparent;border:none;outline:none;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--text);width:100%}
+.binput::placeholder{color:var(--text-soft)}
+.bminnote{font-size:.58rem;color:var(--text-soft);letter-spacing:.1em;margin-top:.4rem;font-style:italic}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem}
+.btnbk{background:transparent;border:1px solid var(--border);border-radius:4px;padding:.85rem 1.8rem;font-size:.6rem;letter-spacing:.2em;color:var(--text-soft);cursor:pointer;text-transform:uppercase;font-family:'Montserrat',sans-serif;transition:all .3s}
+.btnbk:hover{border-color:var(--bh);color:var(--text)}
+.btnbk:disabled{opacity:.3;cursor:not-allowed}
+.btnnx{background:transparent;border:1px solid var(--gold);border-radius:4px;padding:.85rem 2.5rem;font-size:.6rem;letter-spacing:.25em;color:var(--gold);cursor:pointer;text-transform:uppercase;font-family:'Montserrat',sans-serif;transition:all .35s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+.btnnx::after{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s;z-index:-1}
+.btnnx:hover{color:var(--bg)}
+.btnnx:hover::after{transform:scaleX(1)}
+.btnnx:disabled{opacity:.3;cursor:not-allowed}
+/* SUSPENSE */
+.sscreen{text-align:center}
+.sicon{width:120px;height:120px;margin:0 auto 3rem;position:relative}
+.sring{position:absolute;border-radius:50%;border:1px solid transparent;animation:spn linear infinite}
+.r1{inset:0;border-top-color:var(--gold);animation-duration:3s}
+.r2{inset:12px;border-right-color:var(--rose);animation-duration:4s;animation-direction:reverse}
+.r3{inset:24px;border-bottom-color:var(--terra);animation-duration:5s}
+@keyframes spn{to{transform:rotate(360deg)}}
+.sgem{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;background:var(--gold);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);animation:gp 2s ease-in-out infinite}
+@keyframes gp{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8}50%{transform:translate(-50%,-50%) scale(1.3);opacity:1}}
+.stitl{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,3.8rem);font-weight:300;font-style:italic;color:var(--text);margin-bottom:1.5rem;animation:fu 1s both}
+.ssub{font-size:.7rem;font-weight:300;color:var(--text-soft);letter-spacing:.15em;margin-bottom:3rem;animation:fu 1s .3s both}
+.asteps{display:flex;flex-direction:column;gap:.8rem;max-width:400px;margin:0 auto 3rem}
+.astep{display:flex;align-items:center;gap:1rem;padding:.8rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:4px;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s,border-color .3s}
+.astep.vis{opacity:1;transform:translateY(0)}
+.astep.done{border-color:var(--gold)}
+.adot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .3s}
+.astep.done .adot{background:var(--gold);box-shadow:0 0 8px rgba(212,168,83,.6)}
+.atxt{font-size:.65rem;color:var(--text-soft);letter-spacing:.1em;text-transform:uppercase;transition:color .3s}
+.astep.done .atxt{color:var(--text)}
+/* PROFILE */
+.pfscreen{max-width:700px;width:100%;margin:0 auto}
+.pfhdr{text-align:center;margin-bottom:4rem;animation:fu .8s both}
+.pfey{font-size:.6rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.pftitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,8vw,5rem);font-weight:300;color:var(--text);line-height:1}
+.pftitle em{color:var(--gold);font-style:italic}
+.pfname{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,5vw,2.8rem);font-weight:300;font-style:italic;color:var(--text-mid);margin-top:.5rem}
+.pfbars{display:flex;flex-direction:column;gap:.8rem;margin-bottom:3rem;animation:fu .8s .3s both}
+.fblbl{display:flex;justify-content:space-between;margin-bottom:.4rem}
+.fbn{font-size:.7rem;font-weight:400;color:var(--text);letter-spacing:.08em}
+.fbp{font-size:.65rem;color:var(--gold);font-family:'Cormorant Garamond',serif;font-style:italic}
+.fbtrack{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+.fbfill{height:100%;border-radius:4px;background:linear-gradient(to right,var(--gold),var(--gold-b));width:0;transition:width 1.2s cubic-bezier(.34,1.56,.64,1)}
+.fbfill.r{background:linear-gradient(to right,var(--rose),#E07090)}
+.fbfill.t{background:linear-gradient(to right,var(--terra),#E09060)}
+.pftraits{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:3rem;animation:fu .8s .5s both}
+.ttag{border:1px solid var(--border);border-radius:30px;padding:.45rem 1.1rem;font-family:'Cormorant Garamond',serif;font-size:.85rem;color:var(--text-soft);font-style:italic}
+.pfdesc{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;font-style:italic;color:var(--text-mid);line-height:1.9;text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem 1.5rem;margin-bottom:3rem;animation:fu .8s .6s both}
+.topickbtn{display:flex;justify-content:center;animation:fu .8s .8s both}
+/* PICKS */
+.pkscreen{max-width:760px;width:100%;margin:0 auto}
+.pkhdr{text-align:center;margin-bottom:4rem;animation:fu .8s both}
+.pkey{font-size:.6rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.pktitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,7vw,4.5rem);font-weight:300;color:var(--text);line-height:1}
+.pktitle em{color:var(--gold);font-style:italic}
+.pkcards{display:flex;flex-direction:column;gap:2rem}
+.pkcard{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card);backdrop-filter:blur(12px);transition:border-color .3s,transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;animation:fu .8s both}
+.pkcard:nth-child(2){animation-delay:.25s}
+.pkcard:hover{border-color:var(--bh);transform:translateY(-6px);box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.pkcdhdr{padding:1.5rem 2rem 1rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border)}
+.pktag{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;padding:.3rem .8rem;border-radius:30px;border:1px solid;flex-shrink:0}
+.pktag.safe{color:var(--gold);border-color:var(--gold);background:rgba(212,168,83,.08)}
+.pktag.bold{color:var(--rose);border-color:var(--rose);background:rgba(200,80,112,.08)}
+.pkbtag{font-size:.58rem;letter-spacing:.15em;color:var(--text-soft);border:1px solid var(--border);border-radius:30px;padding:.3rem .8rem}
+.pkbody{padding:1.8rem 2rem;display:grid;grid-template-columns:160px 1fr;gap:2rem;align-items:start}
+@media(max-width:560px){.pkbody{grid-template-columns:1fr}}
+.pkimg-wrap{width:160px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+@media(max-width:560px){.pkimg-wrap{width:100%;aspect-ratio:2/1}}
+.pkimg{width:100%;height:100%;object-fit:contain;padding:.8rem;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.pkcard:hover .pkimg{transform:scale(1.06)}
+.pkimg-placeholder{width:60px;height:60px;opacity:.15;display:flex;align-items:center;justify-content:center}
+.pkdetails{}
+.pkhouse{font-size:.6rem;letter-spacing:.3em;color:var(--text-soft);text-transform:uppercase;margin-bottom:.5rem}
+.pkname{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:300;color:var(--text);line-height:1;margin-bottom:.4rem}
+.pkconcen{font-size:.6rem;color:var(--text-soft);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.5rem}
+.pknotes{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.ntag{font-family:'Cormorant Garamond',serif;font-size:.85rem;font-style:italic;color:var(--text-mid);background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:30px;padding:.3rem .8rem}
+.pkwhy{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:300;font-style:italic;color:var(--text-mid);line-height:1.8;border-left:2px solid var(--gold);padding-left:1rem;margin-bottom:1.5rem}
+.pkcard:nth-child(2) .pkwhy{border-left-color:var(--rose)}
+.pkmood{font-size:.65rem;font-weight:300;color:var(--text-soft);letter-spacing:.1em;font-style:italic}
+.pkfooter{text-align:center;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--border);animation:fu .8s .5s both}
+.pkftxt{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--text-soft);margin-bottom:2rem;line-height:1.7}
+.btnrt{background:transparent;border:1px solid var(--border);border-radius:4px;padding:.85rem 2.5rem;font-size:.6rem;letter-spacing:.25em;color:var(--text-soft);cursor:pointer;text-transform:uppercase;font-family:'Montserrat',sans-serif;transition:all .3s}
+.btnrt:hover{border-color:var(--bh);color:var(--text)}
+.fbrand{font-family:'Cormorant Garamond',serif;font-size:.8rem;font-style:italic;color:var(--gold);letter-spacing:.2em;margin-top:3rem;opacity:.6}
+@keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="atmo"></div>
+<div class="stars" id="stars"></div>
+<div class="topbar">
+  <span class="logo">Zyno's Collections</span>
+  <button class="tbtn" onclick="toggleTheme()">◐ <span id="tlbl">Light</span></button>
+</div>
+
+<!-- WELCOME -->
+<div class="screen active" id="sc-welcome">
+  <div class="wline"></div>
+  <p class="wey">A Curation Ritual</p>
+  <h1 class="wtitle">Find Your<br><em>Scent</em></h1>
+  <p class="wsub">Zyno's Collections</p>
+  <p class="wdesc">You don't have to look for a fragrance. The one that already belongs to you will make its appearance.</p>
+  <div class="wmeta">
+    <span class="mpill">22 Questions</span>
+    <span class="msep"></span>
+    <span class="mpill">5 Minutes</span>
+    <span class="msep"></span>
+    <span class="mpill">2 Curated Picks</span>
+  </div>
+  <button class="btnp" onclick="startQuiz()">Begin the Ritual</button>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="sc-quiz">
+  <div class="qscreen">
+    <div class="shdr">
+      <p class="snum" id="snum">Section 1 of 5</p>
+      <h2 class="stitle" id="stitle">Your <em>Season</em></h2>
+      <p class="sdesc" id="sdesc">The world has a rhythm — and so do you.</p>
+    </div>
+    <div class="prwrap">
+      <div class="prlbls" id="prlbls"></div>
+      <div class="prtrack"><div class="prfill" id="prfill" style="width:0%"></div></div>
+      <p class="prpct" id="prpct">0% Complete</p>
+    </div>
+    <div class="qstage" id="qstage"></div>
+    <div class="qnav">
+      <button class="btnbk" id="btnbk" onclick="prevQ()" disabled>← Back</button>
+      <button class="btnnx" id="btnnx" onclick="nextQ()" disabled>Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUSPENSE -->
+<div class="screen" id="sc-suspense">
+  <div class="sscreen">
+    <div class="sicon">
+      <div class="sring r1"></div><div class="sring r2"></div><div class="sring r3"></div>
+      <div class="sgem"></div>
+    </div>
+    <h2 class="stitl">Reading your essence…</h2>
+    <p class="ssub">Every answer has left a trace. We are following them.</p>
+    <div class="asteps" id="asteps">
+      <div class="astep"><div class="adot"></div><span class="atxt">Mapping your scent families</span></div>
+      <div class="astep"><div class="adot"></div><span class="atxt">Weighing your personality</span></div>
+      <div class="astep"><div class="adot"></div><span class="atxt">Reading your lifestyle rhythm</span></div>
+      <div class="astep"><div class="adot"></div><span class="atxt">Calibrating your budget</span></div>
+      <div class="astep"><div class="adot"></div><span class="atxt">Composing your scent profile</span></div>
+      <div class="astep"><div class="adot"></div><span class="atxt">Selecting your two fragrances</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="screen" id="sc-profile">
+  <div class="pfscreen">
+    <div class="pfhdr">
+      <p class="pfey">Your Scent Identity</p>
+      <h2 class="pftitle">The <em>Portrait</em></h2>
+      <p class="pfname" id="pfname"></p>
+    </div>
+    <div class="pfbars" id="pfbars"></div>
+    <div class="pftraits" id="pftraits"></div>
+    <div class="pfdesc" id="pfdesc"></div>
+    <div class="topickbtn"><button class="btnp" onclick="showPicks()">Reveal My Fragrances →</button></div>
+  </div>
+</div>
+
+<!-- PICKS -->
+<div class="screen" id="sc-picks">
+  <div class="pkscreen">
+    <div class="pkhdr">
+      <p class="pkey">Chosen for You</p>
+      <h2 class="pktitle">Your Two<br><em>Fragrances</em></h2>
+    </div>
+    <div class="pkcards" id="pkcards"></div>
+    <div class="pkfooter">
+      <p class="pkftxt">Your profile will deepen with every bottle you open.<br>These are not your only fragrances — they are your beginning.</p>
+      <button class="btnrt" onclick="retake()">Begin Again</button>
+      <p class="fbrand">Zyno's Collections · Odore Cognoscimur · Est. 2026</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const FAM={floral:'Floral',woody:'Woody',fresh:'Fresh & Citrus',oriental:'Oriental & Spicy',gourmand:'Gourmand',aquatic:'Aquatic & Marine',musky:'Musky',earthy:'Earthy & Green',solar:'Solar & Warm',fruity:'Fruity',leather:'Leather',powdery:'Powdery',tobacco:'Tobacco & Smoke',boozy:'Boozy',fougere:'Fougère',chypre:'Chypre',animalic:'Animalic'};
+
+const SECTS=[
+  {title:'Your <em>Season</em>',desc:'The world has a rhythm — and so do you.',qs:[0]},
+  {title:'The <em>Table</em>',desc:'What you reach for when no one is watching.',qs:[1,2,3,4]},
+  {title:'The <em>Self</em>',desc:'Who you are when you are most yourself.',qs:[5,6,7,8,9,10,11,12]},
+  {title:'The <em>Senses</em>',desc:'Beyond logic — into feeling.',qs:[13,14,15,16,17,18,19,20]},
+  {title:'The <em>Unexpected</em>',desc:'The answers you didn\'t know you had.',qs:[21,22,23]}
+];
+
+const Qs=[
+  {text:'When were you born?',hint:'Your birth date shapes the rhythm of who you are.',type:'date',w:'s',mapFn:(v)=>{if(!v)return{};const m=parseInt(v.split('-')[1]);if([3,4,5].includes(m))return{floral:8,fresh:8,fruity:5};if([6,7,8].includes(m))return{solar:8,aquatic:8,fresh:5};if([9,10,11].includes(m))return{woody:8,earthy:6,chypre:5};return{oriental:8,woody:6,gourmand:5};}},
+  {text:'What do you reach for when you want comfort?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'Something warm and spiced — a slow-cooked stew, a chai',m:{oriental:15,gourmand:10,woody:5}},{l:'Something sweet — chocolate, honey, warm pastry',m:{gourmand:15,powdery:8,solar:5}},{l:'Something clean and simple — a salad, something green',m:{fresh:15,earthy:10,aquatic:5}},{l:'Something citrusy and bright — lemon, grapefruit',m:{fresh:15,chypre:8,fruity:8}}]},
+  {text:'A table has been set for you. What is at the centre?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'Roasted meats and smoky vegetables',m:{leather:12,tobacco:10,woody:8}},{l:'Fresh fruit, something cold and dripping',m:{fruity:15,fresh:12,solar:5}},{l:'A rich dessert — caramel, almond, vanilla',m:{gourmand:15,powdery:8,oriental:6}},{l:'An exotic spread — saffron, cardamom, rose',m:{oriental:15,floral:10,woody:6}}]},
+  {text:'Which of these feels most like you on a quiet day?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'Curled up with something to read, unhurried',m:{woody:12,earthy:10,musky:8}},{l:'Moving through the world — errands, coffee, conversation',m:{fresh:12,chypre:10,fougere:8}},{l:'Creating something — cooking, drawing, making',m:{gourmand:10,earthy:12,floral:8}},{l:'Somewhere outside, barefoot or close to it',m:{earthy:15,fresh:10,solar:8}}]},
+  {text:'How do people describe you when they talk about you to others?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'Warm — the kind of warmth you don\'t forget',m:{gourmand:12,solar:12,oriental:8}},{l:'Mysterious — you reveal yourself slowly',m:{oriental:15,leather:10,woody:8}},{l:'Bright — energy that lights up a room',m:{fresh:15,fruity:10,floral:8}},{l:'Grounded — steady, real, dependable',m:{earthy:15,woody:12,musky:8}}]},
+  {text:'What does your average morning look like?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'Slow — coffee, sunlight, no rush',m:{solar:12,gourmand:10,musky:8}},{l:'Active — moving, outside, purposeful',m:{fresh:15,earthy:10,aquatic:8}},{l:'Ritual — everything in its place',m:{powdery:12,chypre:10,floral:8}},{l:'Late start — the night belongs to you',m:{oriental:12,tobacco:10,boozy:8}}]},
+  {text:'Where do you feel most like yourself?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'Near water — the sea, a river, rain',m:{aquatic:15,fresh:12,earthy:6}},{l:'In a city — pavement, energy, movement',m:{leather:12,chypre:10,fougere:10}},{l:'In nature — trees, soil, open air',m:{earthy:15,woody:12,fresh:8}},{l:'Indoors — warmth, enclosed, yours',m:{musky:12,gourmand:10,powdery:8}}]},
+  {text:'If your mood were a weather, what would it be?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'A still morning after rain',m:{earthy:12,fresh:12,aquatic:8}},{l:'A warm evening in late summer',m:{solar:15,floral:10,fruity:8}},{l:'A cold night with smoke in the air',m:{tobacco:12,woody:12,oriental:8}},{l:'A bright midday in a city garden',m:{chypre:12,floral:10,fresh:10}}]},
+  {text:'A fragrance reaches you from across the room. Which stops you?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'Something warm — skin, amber, a faint sweetness',m:{oriental:15,musky:12,solar:8}},{l:'Something green — fresh, cut stems, morning air',m:{fresh:15,earthy:12,chypre:8}},{l:'Something deep — wood, smoke, something old',m:{woody:15,leather:12,tobacco:8}},{l:'Something soft — flowers at dusk, petals in water',m:{floral:15,powdery:10,musky:8}}]},
+  {text:'What does your fragrance budget feel like?',hint:'Choose a range — or enter your own below.',type:'budget',w:'f',ranges:['Under $20','$20–$50','$50–$150','$150–$300','$300–$500','$500+']},
+  {text:'How do you wear fragrance?',hint:'Choose up to 2.',type:'multi',max:2,w:'h',opts:[{l:'Daily — it\'s part of getting dressed',m:{fresh:8,chypre:8,fougere:8}},{l:'For occasions — it marks something',m:{oriental:10,leather:8,floral:8}},{l:'I\'m new to it — still exploring',m:{fresh:10,floral:8,solar:8}},{l:'I wear it for myself — no one else needs to notice',m:{musky:12,powdery:10,earthy:8}}]},
+  {text:'When you wear a fragrance, what do you want it to say about you?',hint:'One answer — follow your instinct.',type:'single',w:'h',opts:[{l:'Something soft and close — worn for intimacy, not announcement',m:{floral:12,musky:12,powdery:10}},{l:'Something bold and present — a signature people remember',m:{leather:12,woody:10,fougere:10}},{l:'Something clean and sharp — precise, put-together',m:{fresh:12,chypre:12,aquatic:8}},{l:'Something warm and enveloping — the kind that invites people in',m:{oriental:12,gourmand:10,solar:10}},{l:'Something that defies description — entirely its own thing',m:{earthy:8,musky:8,tobacco:8,animalic:6}}]},
+  {text:'How long do you need a fragrance to stay with you?',hint:'One answer.',type:'single',w:'s',opts:[{l:'A few hours is enough — I reapply',m:{fresh:5,fruity:5}},{l:'Through the workday',m:{chypre:5,fougere:5}},{l:'Morning to night',m:{oriental:6,woody:6}},{l:'Into the next morning',m:{musky:8,oriental:8,leather:6}}]},
+  {text:'You open a book. What does the smell of its pages remind you of?',hint:'Choose up to 2.',type:'multi',max:2,w:'d',opts:[{l:'Childhood — something safe and far away',m:{powdery:10,gourmand:10,solar:8}},{l:'A library — dust, wood, old things',m:{woody:10,earthy:10,tobacco:8}},{l:'Nothing — I don\'t associate smells that way',m:{fresh:8,aquatic:8}},{l:'Travel — a specific place I once went',m:{chypre:10,oriental:10,leather:8}}]},
+  {text:'Which of these words lives closest to how you feel right now?',hint:'Choose up to 2.',type:'multi',max:2,w:'d',opts:[{l:'Searching',m:{oriental:10,earthy:8,woody:6}},{l:'Settled',m:{musky:10,powdery:8,solar:8}},{l:'Restless',m:{fresh:10,leather:8,fougere:8}},{l:'Open',m:{floral:10,aquatic:8,fruity:8}}]},
+  {text:'A smell takes you back. Where do you go?',hint:'Choose up to 2.',type:'multi',max:2,w:'d',opts:[{l:'A kitchen — something baking',m:{gourmand:12,solar:8,powdery:6}},{l:'Outside as a child — earth and grass',m:{earthy:12,fresh:10,woody:6}},{l:'Someone you loved — their skin, their presence',m:{musky:12,floral:10,powdery:8}},{l:'A place you\'ve never actually been',m:{oriental:12,aquatic:10,chypre:8}}]},
+  {text:'What do you want the people around you to feel when you enter?',hint:'Choose up to 2.',type:'multi',max:2,w:'d',opts:[{l:'At ease — calm, welcomed',m:{musky:10,powdery:10,floral:8}},{l:'Intrigued — drawn in, curious',m:{oriental:12,leather:10,woody:8}},{l:'Refreshed — like something just shifted',m:{fresh:12,aquatic:10,chypre:8}},{l:'Nothing — I don\'t dress for others',m:{earthy:8,musky:10,tobacco:6}}]},
+  {text:'Which image feels most like your life right now?',hint:'Choose up to 2.',type:'multi',max:2,w:'d',opts:[{l:'A lit candle in a dark room',m:{oriental:10,tobacco:10,woody:8}},{l:'A window open in summer',m:{fresh:10,solar:10,floral:8}},{l:'An old photograph, slightly faded',m:{powdery:10,chypre:10,musky:8}},{l:'A market in a city you don\'t know yet',m:{earthy:8,leather:8,oriental:10}}]},
+  {text:'Which of these words feels most like the skin you\'re most comfortable in?',hint:'One answer — trust the one that arrives first.',type:'single',w:'d',opts:[{l:'Delicate',m:{floral:12,powdery:10,musky:8}},{l:'Commanding',m:{leather:12,woody:10,fougere:10}},{l:'Effortless',m:{fresh:12,chypre:10,aquatic:8}},{l:'Intoxicating',m:{oriental:12,gourmand:10,tobacco:8}},{l:'Somewhere in between',m:{musky:10,earthy:8,solar:8}}]},
+  {text:'What kind of object would you keep on your windowsill?',hint:'Choose up to 2.',type:'multi',max:2,w:'d',opts:[{l:'A small plant or herb',m:{earthy:10,fresh:10,chypre:6}},{l:'A stone or piece of wood',m:{woody:10,earthy:10,leather:6}},{l:'A figurine or something from somewhere',m:{oriental:10,boozy:6,animalic:5}},{l:'Nothing — a clean sill',m:{fresh:8,aquatic:8,musky:6}}]},
+  {text:'If you could wear one of these, which would it be?',hint:'One answer — follow your instinct.',type:'single',w:'d',opts:[{l:'The smell of rain on hot pavement',m:{earthy:10,fresh:10,aquatic:8}},{l:'A perfume left on a pillow by someone else',m:{musky:12,floral:8,powdery:8}},{l:'Burning oud at the edge of a desert',m:{oriental:15,woody:10,tobacco:8}},{l:'Sea air at the edge of somewhere unknown',m:{aquatic:12,fresh:10,solar:8}}]},
+  {text:'Last question. Which of these feels like yours?',hint:'Trust the first one you feel.',type:'single',w:'d',opts:[{l:'A leather journal with blank pages',m:{leather:12,tobacco:8,woody:8}},{l:'Flowers on a table no one arranged',m:{floral:12,earthy:8,chypre:8}},{l:'The last glass at the end of a good night',m:{boozy:10,oriental:10,musky:8}},{l:'Sunlight on your face with nowhere to be',m:{solar:12,floral:8,fresh:8}}]}
+];
+
+const CAT={
+  oriental:[
+    {n:'Black Opium',h:'Yves Saint Laurent',notes:['Black Coffee','Vanilla','White Flowers'],c:'EDP',b:'$50–$150',bv:100,mood:'For those who move at night and leave something behind.',img:'https://fimgs.net/mdimg/perfume/375x500.25324.jpg'},
+    {n:'Khamrah',h:'Lattafa',notes:['Vanilla','Caramel','Oud'],c:'EDP',b:'Under $20',bv:15,mood:'The sweetness of something real.',img:'https://fimgs.net/mdimg/perfume/375x500.75139.jpg'},
+    {n:'Tobacco Vanille',h:'Tom Ford',notes:['Tobacco','Vanilla','Spice'],c:'EDP',b:'$150–$300',bv:200,mood:'The warmth of a room you never wanted to leave.',img:'https://fimgs.net/mdimg/perfume/375x500.13066.jpg'},
+    {n:'Ambre Nuit',h:'Christian Dior',notes:['Rose','Amber','Oud'],c:'EDP',b:'$150–$300',bv:180,mood:'A slow burn that rewards patience.',img:'https://fimgs.net/mdimg/perfume/375x500.12560.jpg'},
+    {n:'Al-Rehab Crown',h:'Al-Rehab',notes:['Rose','Oud','Musk'],c:'Parfum',b:'Under $20',bv:8,mood:'Heritage in every drop.',img:'https://fimgs.net/mdimg/perfume/375x500.36577.jpg'},
+    {n:'Oud for Greatness',h:'Initio',notes:['Oud','Musk','Saffron'],c:'EDP',b:'$300–$500',bv:350,mood:'Uncompromising. The scent of certainty.',img:'https://fimgs.net/mdimg/perfume/375x500.51722.jpg'},
+  ],
+  woody:[
+    {n:'Terre d\'Hermès',h:'Hermès',notes:['Flint','Vetiver','Grapefruit'],c:'EDT',b:'$50–$150',bv:90,mood:'The smell of the earth, distilled.',img:'https://fimgs.net/mdimg/perfume/375x500.3780.jpg'},
+    {n:'Santal 33',h:'Le Labo',notes:['Sandalwood','Cedarwood','Leather'],c:'EDP',b:'$150–$300',bv:190,mood:'Familiar to everyone. Owned by no one.',img:'https://fimgs.net/mdimg/perfume/375x500.27945.jpg'},
+    {n:'Shaghaf Oud',h:'Swiss Arabian',notes:['Oud','Rose','Saffron'],c:'EDP',b:'$20–$50',bv:35,mood:'Rich and rooted — something to grow into.',img:'https://fimgs.net/mdimg/perfume/375x500.43297.jpg'},
+    {n:'Oud Wood',h:'Tom Ford',notes:['Oud','Rosewood','Vanilla'],c:'EDP',b:'$150–$300',bv:220,mood:'A conversation with something ancient.',img:'https://fimgs.net/mdimg/perfume/375x500.13061.jpg'},
+  ],
+  floral:[
+    {n:'Flowerbomb',h:'Viktor & Rolf',notes:['Jasmine','Rose','Patchouli'],c:'EDP',b:'$50–$150',bv:100,mood:'An explosion of softness.',img:'https://fimgs.net/mdimg/perfume/375x500.3803.jpg'},
+    {n:'Jasmin Musk',h:'Lattafa Yara',notes:['Jasmine','Musk','Vanilla'],c:'EDP',b:'Under $20',bv:12,mood:'Gentle. Yours. Entirely.',img:'https://fimgs.net/mdimg/perfume/375x500.77144.jpg'},
+    {n:'Joy by Dior',h:'Christian Dior',notes:['Mandarin','Rose','Sandalwood'],c:'EDP',b:'$50–$150',bv:95,mood:'Effortless. The scent of arriving.',img:'https://fimgs.net/mdimg/perfume/375x500.52837.jpg'},
+    {n:'Chanel N°5',h:'Chanel',notes:['Aldehydes','Rose','Sandalwood'],c:'EDP',b:'$100–$200',bv:150,mood:'The answer to a question no one asked yet.',img:'https://fimgs.net/mdimg/perfume/375x500.819.jpg'},
+  ],
+  fresh:[
+    {n:'Light Blue',h:'Dolce & Gabbana',notes:['Lemon','Apple','Cedar'],c:'EDT',b:'$50–$150',bv:70,mood:'Summer that lasts. Clean and unguarded.',img:'https://fimgs.net/mdimg/perfume/375x500.2992.jpg'},
+    {n:'CK One',h:'Calvin Klein',notes:['Green Tea','Bergamot','Musk'],c:'EDT',b:'$20–$50',bv:40,mood:'You. At your most effortless.',img:'https://fimgs.net/mdimg/perfume/375x500.416.jpg'},
+    {n:'Acqua di Giò',h:'Giorgio Armani',notes:['Marine','Jasmine','Patchouli'],c:'EDT',b:'$50–$150',bv:80,mood:'The sea translated into skin.',img:'https://fimgs.net/mdimg/perfume/375x500.1145.jpg'},
+    {n:'Davidoff Cool Water',h:'Davidoff',notes:['Mint','Lavender','Sandalwood'],c:'EDT',b:'$20–$50',bv:30,mood:'The feeling of arriving somewhere cooler.',img:'https://fimgs.net/mdimg/perfume/375x500.402.jpg'},
+  ],
+  gourmand:[
+    {n:'Angel',h:'Thierry Mugler',notes:['Caramel','Chocolate','Patchouli'],c:'EDP',b:'$50–$150',bv:80,mood:'Sweet and strange. Impossible to ignore.',img:'https://fimgs.net/mdimg/perfume/375x500.491.jpg'},
+    {n:'La Vie Est Belle',h:'Lancôme',notes:['Iris','Praline','Vanilla'],c:'EDP',b:'$50–$150',bv:90,mood:'The warmth of being certain of yourself.',img:'https://fimgs.net/mdimg/perfume/375x500.24617.jpg'},
+    {n:'Mahala',h:'Lattafa',notes:['Vanilla','Caramel','Musk'],c:'EDP',b:'Under $20',bv:10,mood:'Sweetness without apology.',img:'https://fimgs.net/mdimg/perfume/375x500.79200.jpg'},
+  ],
+  earthy:[
+    {n:'Petrichor 33',h:'Commodity',notes:['Petrichor','Violet','Cedarwood'],c:'EDP',b:'$50–$150',bv:95,mood:'Rain arriving before rain.',img:'https://fimgs.net/mdimg/perfume/375x500.62582.jpg'},
+    {n:'Encens & Lavande',h:'Serge Lutens',notes:['Lavender','Frankincense','Vetiver'],c:'EDP',b:'$150–$300',bv:160,mood:'Sacred. Still. Slow.',img:'https://fimgs.net/mdimg/perfume/375x500.5713.jpg'},
+  ],
+  aquatic:[
+    {n:'L\'Eau d\'Issey',h:'Issey Miyake',notes:['Aquatic','Lotus','Musk'],c:'EDT',b:'$50–$150',bv:70,mood:'The feeling of clean air arriving.',img:'https://fimgs.net/mdimg/perfume/375x500.459.jpg'},
+    {n:'Bleu de Chanel',h:'Chanel',notes:['Grapefruit','Ginger','Sandalwood'],c:'EDP',b:'$100–$200',bv:160,mood:'Freedom as a fragrance.',img:'https://fimgs.net/mdimg/perfume/375x500.23364.jpg'},
+    {n:'Ocean Lounge',h:'Al Haramain',notes:['Sea Salt','Musk','Amber'],c:'EDP',b:'Under $20',bv:14,mood:'Open water. No horizon.',img:'https://fimgs.net/mdimg/perfume/375x500.58411.jpg'},
+  ],
+  musky:[
+    {n:'Narciso Rodriguez For Her',h:'Narciso Rodriguez',notes:['Musk','Rose','Sandalwood'],c:'EDP',b:'$50–$150',bv:90,mood:'Skin, but elevated. Intimate.',img:'https://fimgs.net/mdimg/perfume/375x500.1209.jpg'},
+    {n:'Molecule 01',h:'Escentric Molecules',notes:['Iso E Super'],c:'EDT',b:'$50–$150',bv:75,mood:'Your skin is the fragrance.',img:'https://fimgs.net/mdimg/perfume/375x500.6594.jpg'},
+    {n:'Warda Al Layl',h:'Rasasi',notes:['Rose Musk','Oud','Sandalwood'],c:'EDP',b:'$20–$50',bv:25,mood:'A whisper that carries.',img:'https://fimgs.net/mdimg/perfume/375x500.47809.jpg'},
+  ],
+  solar:[
+    {n:'Soleil Blanc',h:'Tom Ford',notes:['Coconut','Tiare Flower','Amber'],c:'EDP',b:'$150–$300',bv:190,mood:'Every holiday you\'ve ever loved.',img:'https://fimgs.net/mdimg/perfume/375x500.40309.jpg'},
+    {n:'Ambre Solaire',h:'Guerlain',notes:['Vanilla','Amber','Solar Notes'],c:'EDP',b:'$50–$150',bv:80,mood:'Sunlight preserved.',img:'https://fimgs.net/mdimg/perfume/375x500.1103.jpg'},
+  ],
+  leather:[
+    {n:'Tuscan Leather',h:'Tom Ford',notes:['Raspberry','Saffron','Leather'],c:'EDP',b:'$150–$300',bv:220,mood:'Sharp. Unapologetic. Irreplaceable.',img:'https://fimgs.net/mdimg/perfume/375x500.13064.jpg'},
+    {n:'Cuir de Russie',h:'Chanel',notes:['Leather','Aldehydes','Iris'],c:'EDP',b:'$150–$300',bv:230,mood:'Power, worn lightly.',img:'https://fimgs.net/mdimg/perfume/375x500.10498.jpg'},
+  ],
+  chypre:[
+    {n:'Miss Dior Original',h:'Christian Dior',notes:['Gardenia','Oakmoss','Patchouli'],c:'EDP',b:'$100–$200',bv:150,mood:'Timeless. The definition of chic.',img:'https://fimgs.net/mdimg/perfume/375x500.491.jpg'},
+    {n:'Mitsouko',h:'Guerlain',notes:['Peach','Oakmoss','Spice'],c:'EDP',b:'$100–$200',bv:140,mood:'The mystery before the answer.',img:'https://fimgs.net/mdimg/perfume/375x500.465.jpg'},
+  ],
+  fougere:[
+    {n:'Sauvage',h:'Christian Dior',notes:['Bergamot','Pepper','Ambroxan'],c:'EDP',b:'$50–$150',bv:90,mood:'The open road. Any direction.',img:'https://fimgs.net/mdimg/perfume/375x500.38403.jpg'},
+    {n:'Bleu de Chanel Parfum',h:'Chanel',notes:['Frankincense','Sandalwood','Vetiver'],c:'Parfum',b:'$150–$300',bv:175,mood:'Quiet authority.',img:'https://fimgs.net/mdimg/perfume/375x500.33779.jpg'},
+  ],
+  powdery:[
+    {n:'L\'Heure Bleue',h:'Guerlain',notes:['Iris','Violet','Carnation'],c:'EDP',b:'$100–$200',bv:130,mood:'Dusk. The pause between day and night.',img:'https://fimgs.net/mdimg/perfume/375x500.464.jpg'},
+    {n:'Infusion d\'Iris',h:'Prada',notes:['Iris','Cedar','Incense'],c:'EDP',b:'$100–$200',bv:130,mood:'Clean. Considered. Quietly extraordinary.',img:'https://fimgs.net/mdimg/perfume/375x500.9007.jpg'},
+  ],
+  fruity:[
+    {n:'Si',h:'Giorgio Armani',notes:['Blackcurrant','Rose','Vanilla'],c:'EDP',b:'$50–$150',bv:90,mood:'Assured and forward. Unafraid.',img:'https://fimgs.net/mdimg/perfume/375x500.26419.jpg'},
+    {n:'Good Girl',h:'Carolina Herrera',notes:['Jasmine','Tuberose','Cacao'],c:'EDP',b:'$50–$150',bv:90,mood:'Two sides. Both yours.',img:'https://fimgs.net/mdimg/perfume/375x500.40042.jpg'},
+  ],
+  tobacco:[
+    {n:'Tobacco Vanille',h:'Tom Ford',notes:['Tobacco','Vanilla','Spice'],c:'EDP',b:'$150–$300',bv:200,mood:'The warmth of a room you never wanted to leave.',img:'https://fimgs.net/mdimg/perfume/375x500.13066.jpg'},
+    {n:'Black Afgano',h:'Nasomatto',notes:['Cannabis','Coffee','Oud'],c:'Extrait',b:'$150–$300',bv:180,mood:'Not for everyone. Exactly the point.',img:'https://fimgs.net/mdimg/perfume/375x500.15788.jpg'},
+  ],
+};
+
+const NAMES={floral:'The Romantic',woody:'The Grounded One',fresh:'The Free Spirit',oriental:'The Layered Soul',gourmand:'The Sensualist',aquatic:'The Wanderer',musky:'The Intimate',earthy:'The Rooted',solar:'The Sun-Keeper',fruity:'The Bright Heart',leather:'The Unafraid',powdery:'The Remembered',tobacco:'The Deliberate',boozy:'The After-Hours',fougere:'The Purposeful',chypre:'The Refined',animalic:'The Primal'};
+const DESCS={floral:'Your instinct is toward beauty — not the showy kind, but the kind that blooms slowly and stays. You carry warmth in how you enter a room.',woody:'You are most yourself when close to the ground — real things, unhurried rhythms. You do not need to announce yourself. You are simply there.',fresh:'Something in you cannot be contained for long. You move toward open windows and clear air. Your energy is rare: the kind that lifts without trying.',oriental:'You are not easily read. You reveal yourself by degrees, and those who take the time find something rich and layered beneath. You are unforgettable.',gourmand:'You know how to be present — really present. You find pleasure in texture, in warmth, in the small moments others walk past.',aquatic:'You belong to movement. The feeling of arriving somewhere new, somewhere open, is yours. You carry ease with you wherever you go.',musky:'Your scent is the most intimate kind — the one people lean toward without knowing why. You are felt before you are seen.',earthy:'You are deeply anchored. The things that matter to you are real and tactile. You do not chase — you allow things to come.',solar:'You carry warmth the way others carry worry — naturally, effortlessly. People feel lighter near you.',fruity:'Your energy is infectious without being loud. You are vivid — not because you try, but because that is simply how you are.',leather:'You do not explain yourself. You have arrived at a certainty about who you are and you wear it like a second skin.',powdery:'You are drawn to things that linger — a softness that outlasts the room. There is something in you worth returning to.',chypre:'There is a precision to you. An elegance that is not performed. You are the kind of person a room remembers.',fougere:'You move with purpose. Neither restless nor settled — you are in motion, and that motion is entirely your own.',tobacco:'You are deliberate. Slow. Everything you choose, you choose fully.',boozy:'You are most alive after hours, when the best conversations happen and no one is watching the clock.'};
+const TRAITS={floral:['Romantic','Warm','Expressive'],woody:['Grounded','Unhurried','Timeless'],fresh:['Open','Energetic','Unguarded'],oriental:['Mysterious','Layered','Unforgettable'],gourmand:['Present','Sensual','Welcoming'],aquatic:['Free','Wandering','Alive'],musky:['Intimate','Magnetic','Subtle'],earthy:['Rooted','Real','Enduring'],solar:['Radiant','Warm','Light'],fruity:['Vivid','Playful','Bright'],leather:['Certain','Bold','Rare'],powdery:['Soft','Lingering','Remembered'],chypre:['Precise','Refined','Quiet'],fougere:['Purposeful','Moving','Clear'],tobacco:['Deliberate','Slow','Deep'],boozy:['Festive','Present','Memorable']};
+
+let S={sect:0,gq:0,ans:{},budget:{range:null,custom:null}};
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const sc=document.getElementById('stars');
+  for(let i=0;i<50;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${3+Math.random()*5}s;--dl:${Math.random()*6}s`;sc.appendChild(s);}
+  buildPrLbls();
+});
+
+function buildPrLbls(){
+  const c=document.getElementById('prlbls');
+  const sh=['Season','Taste','Self','Senses','Wild'];
+  SECTS.forEach((_,i)=>{const s=document.createElement('span');s.className='prslbl';s.id=`sl${i}`;s.textContent=sh[i];c.appendChild(s);});
+}
+
+function showSc(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+
+function startQuiz(){
+  S={sect:0,gq:0,ans:{},budget:{range:null,custom:null}};
+  showSc('sc-quiz');loadSect(0);renderQ(0,'r');
+}
+function retake(){showSc('sc-welcome');}
+function toggleTheme(){const h=document.documentElement;const l=document.getElementById('tlbl');const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');l.textContent=d?'Dark':'Light';}
+
+function loadSect(i){
+  const s=SECTS[i];
+  document.getElementById('snum').textContent=`Section ${i+1} of ${SECTS.length}`;
+  document.getElementById('stitle').innerHTML=s.title;
+  document.getElementById('sdesc').textContent=s.desc;
+  updPr();
+}
+
+function updPr(){
+  const pct=Math.round((S.gq/Qs.length)*100);
+  document.getElementById('prfill').style.width=pct+'%';
+  document.getElementById('prpct').textContent=pct+'% Complete';
+  SECTS.forEach((_,i)=>{const l=document.getElementById(`sl${i}`);if(!l)return;l.className='prslbl';if(i<S.sect)l.classList.add('done');else if(i===S.sect)l.classList.add('cur');});
+}
+
+function renderQ(qi,dir){
+  const stage=document.getElementById('qstage');
+  const old=stage.querySelector('.qcard.active');
+  const q=Qs[qi];
+  const sect=SECTS[S.sect];
+  const pos=sect.qs.indexOf(qi)+1;
+  const tot=sect.qs.length;
+  const card=document.createElement('div');
+  card.className='qcard';card.id=`qc${qi}`;
+  card.innerHTML=`<div class="qhdr"><p class="qnum">Question ${pos} of ${tot}</p><h3 class="qtxt">${q.text}</h3>${q.hint?`<p class="qhint">${q.hint}</p>`:''}</div><div id="qb${qi}"></div>`;
+  stage.appendChild(card);
+  const body=document.getElementById(`qb${qi}`);
+  if(q.type==='date')renderDate(body,qi);
+  else if(q.type==='budget')renderBudget(body,qi);
+  else renderOpts(body,qi);
+  if(old){old.classList.remove('active');old.classList.add('exl');setTimeout(()=>old.remove(),500);}
+  setTimeout(()=>card.classList.add('active'),20);
+  restoreAns(qi);updNav(qi);
+}
+
+function renderDate(body,qi){
+  const sv=S.ans[qi]?.raw||'';
+  body.innerHTML=`<div class="diwrap"><input type="date" class="dinput" id="di${qi}" value="${sv}" onchange="handleDate(${qi},this.value)"><div class="sdet" id="sd${qi}">${sv?sznTxt(sv):''}</div></div>`;
+}
+function handleDate(qi,v){if(!v)return;const m=Qs[qi].mapFn(v);S.ans[qi]={raw:v,map:m};document.getElementById(`sd${qi}`).textContent=sznTxt(v);updNav(qi);}
+function sznTxt(v){const m=parseInt(v.split('-')[1]);if([3,4,5].includes(m))return'✦ Spring — soft beginnings, floral instincts';if([6,7,8].includes(m))return'✦ Summer — warmth, light, open air';if([9,10,11].includes(m))return'✦ Autumn — depth, earth, the turning of things';return'✦ Winter — rich, enveloping, made for stillness';}
+
+function renderOpts(body,qi){
+  const q=Qs[qi];const isSingle=q.type==='single';
+  const grid=document.createElement('div');grid.className=`ogrid ${q.opts.length<=4?'c2':'c1'}`;grid.id=`og${qi}`;
+  q.opts.forEach((opt,oi)=>{
+    const el=document.createElement('div');
+    el.className='opt';el.id=`op${qi}_${oi}`;
+    el.innerHTML=`<div class="ochk"><div class="ochkm"></div></div><span class="olbl">${opt.l}</span>`;
+    // Use both onclick and touchend for iOS Safari compatibility
+    const handler=(e)=>{e.preventDefault();toggleOpt(qi,oi,isSingle,q.max||1);};
+    el.addEventListener('click',handler);
+    el.addEventListener('touchend',handler,{passive:false});
+    grid.appendChild(el);
+  });
+  body.appendChild(grid);
+}
+function toggleOpt(qi,oi,single,max){
+  const q=Qs[qi];
+  if(!S.ans[qi])S.ans[qi]={sel:[],map:{}};
+  const ans=S.ans[qi];
+  const sel=ans.sel;
+  const alreadySel=sel.indexOf(oi)>-1;
+
+  if(single){
+    if(alreadySel){
+      sel.forEach(i=>document.getElementById(`op${qi}_${i}`)?.classList.remove('sel'));
+      ans.sel=[];ans.map={};
+    } else {
+      sel.forEach(i=>document.getElementById(`op${qi}_${i}`)?.classList.remove('sel'));
+      ans.sel=[oi];ans.map={...q.opts[oi].m};
+      document.getElementById(`op${qi}_${oi}`)?.classList.add('sel');
+    }
+  } else {
+    if(alreadySel){
+      sel.splice(sel.indexOf(oi),1);
+      document.getElementById(`op${qi}_${oi}`)?.classList.remove('sel');
+    } else {
+      if(sel.length>=max){
+        const rm=sel.shift();
+        document.getElementById(`op${qi}_${rm}`)?.classList.remove('sel');
+      }
+      sel.push(oi);
+      document.getElementById(`op${qi}_${oi}`)?.classList.add('sel');
+    }
+    ans.map={};
+    sel.forEach(i=>{
+      const m=q.opts[i].m;
+      Object.keys(m).forEach(f=>{ans.map[f]=(ans.map[f]||0)+m[f];});
+    });
+  }
+  updNav(qi);
+}
+function restoreAns(qi){const ans=S.ans[qi];if(!ans)return;if(ans.sel)ans.sel.forEach(i=>document.getElementById(`op${qi}_${i}`)?.classList.add('sel'));}
+
+function renderBudget(body,qi){
+  const ranges=Qs[qi].ranges;const sv=S.budget;
+  body.innerHTML=`<div class="bwrap"><div class="branges" id="br${qi}">${ranges.map(r=>`<div class="bpill ${sv.range===r?'sel':''}" data-range="${r}">${r}</div>`).join('')}</div><div class="bfree"><span class="bcurr">$</span><input class="binput" type="number" min="5" placeholder="Or enter your budget" value="${sv.custom||''}" oninput="handleBInp(this.value,${qi})"></div><p class="bminnote">Minimum $5 — we have something for every intention.</p></div>`;
+  // Attach touch-safe listeners to budget pills
+  document.querySelectorAll(`#br${qi} .bpill`).forEach(pill=>{
+    const handler=(e)=>{e.preventDefault();selBRange(pill.dataset.range,qi,pill);};
+    pill.addEventListener('click',handler);
+    pill.addEventListener('touchend',handler,{passive:false});
+  });
+  if(sv.range||sv.custom)updNav(qi);
+}
+function selBRange(r,qi,el){S.budget.range=r;S.budget.custom=null;document.querySelectorAll(`#br${qi} .bpill`).forEach(p=>p.classList.remove('sel'));el.classList.add('sel');const inp=document.querySelector('.binput');if(inp)inp.value='';updNav(qi);}
+function handleBInp(v,qi){const n=parseFloat(v);if(n>=5){S.budget.custom=n;S.budget.range=null;document.querySelectorAll(`#br${qi} .bpill`).forEach(p=>p.classList.remove('sel'));S.ans[qi]={raw:n,map:{}};updNav(qi);}}
+
+function updNav(qi){
+  const ans=isAns(qi);
+  document.getElementById('btnnx').disabled=!ans;
+  const sect=SECTS[S.sect];const pos=sect.qs.indexOf(qi);
+  document.getElementById('btnbk').disabled=pos===0;
+}
+function isAns(qi){const q=Qs[qi];if(q.type==='date')return!!S.ans[qi]?.raw;if(q.type==='budget')return!!(S.budget.range||(S.budget.custom>=5));return!!(S.ans[qi]?.sel?.length);}
+
+function nextQ(){
+  const sect=SECTS[S.sect];const pos=sect.qs.indexOf(S.gq);
+  if(pos<sect.qs.length-1){S.gq=sect.qs[pos+1];renderQ(S.gq,'r');}
+  else if(S.sect<SECTS.length-1){S.sect++;S.gq=SECTS[S.sect].qs[0];loadSect(S.sect);renderQ(S.gq,'r');}
+  else{beginSuspense();}
+  updPr();
+}
+function prevQ(){
+  const sect=SECTS[S.sect];const pos=sect.qs.indexOf(S.gq);
+  if(pos>0){S.gq=sect.qs[pos-1];renderQ(S.gq,'l');updPr();}
+}
+
+function computeScores(){
+  const scores={};Object.keys(FAM).forEach(f=>scores[f]=0);
+  Qs.forEach((q,qi)=>{if(q.type==='budget')return;const a=S.ans[qi];if(!a||!a.map)return;Object.keys(a.map).forEach(f=>{scores[f]=(scores[f]||0)+a.map[f];});});
+  return scores;
+}
+function topFams(scores,n=3){return Object.entries(scores).sort((a,b)=>b[1]-a[1]).filter(([,v])=>v>0).slice(0,n);}
+function budgetMax(){if(S.budget.custom)return parseFloat(S.budget.custom);const m={'Under $20':20,'$20–$50':50,'$50–$150':150,'$150–$300':300,'$300–$500':500,'$500+':9999};return m[S.budget.range]||9999;}
+
+function pickFragrances(tops,bmax){
+  // Always strictly respect the budget ceiling
+  const strictPool=f=>(CAT[f]||[]).filter(x=>x.bv<=bmax);
+
+  // If top family has nothing in budget, walk down the ranked families
+  // and finally scan the whole catalog — but NEVER go over budget
+  const findInBudget=(excludeName)=>{
+    for(const[fam] of tops){
+      const p=strictPool(fam).filter(x=>x.n!==excludeName);
+      if(p.length)return p;
+    }
+    // Full catalog scan within budget
+    const all=Object.values(CAT).flat().filter(x=>x.bv<=bmax&&x.n!==excludeName);
+    // Absolute last resort — ignore budget only if literally nothing exists under it
+    return all.length?all:Object.values(CAT).flat().filter(x=>x.n!==excludeName);
+  };
+
+  const[t1,,t3]=tops.map(([f])=>f);
+
+  // Safe pick — from top scoring family, within budget
+  let safePool=strictPool(t1);
+  if(!safePool.length)safePool=findInBudget(null);
+  const safe=safePool[Math.floor(Math.random()*safePool.length)];
+
+  // Bold pick — from 3rd family, within budget, different fragrance
+  let boldPool=t3?strictPool(t3).filter(x=>x.n!==safe?.n):[];
+  if(!boldPool.length)boldPool=findInBudget(safe?.n);
+  const bold=boldPool[Math.floor(Math.random()*boldPool.length)];
+
+  return[safe,bold];
+}
+
+function beginSuspense(){
+  showSc('sc-suspense');updPr();
+  const scores=computeScores();const tops=topFams(scores);const bmax=budgetMax();
+  const[safe,bold]=pickFragrances(tops,bmax);
+  window._pf={tops,safe,bold};
+  const steps=document.querySelectorAll('.astep');
+  steps.forEach((step,i)=>{setTimeout(()=>{step.classList.add('vis');setTimeout(()=>step.classList.add('done'),600);},i*700);});
+  setTimeout(()=>showProfile(tops),steps.length*700+1200);
+}
+
+function showProfile(tops){
+  showSc('sc-profile');
+  const t1=tops[0][0];
+  document.getElementById('pfname').textContent=NAMES[t1]||'The Singular';
+  const pfbars=document.getElementById('pfbars');pfbars.innerHTML='';
+  const mx=tops[0][1]||1;const cls=['','r','t'];
+  tops.forEach(([f,sc],i)=>{const pct=Math.round((sc/mx)*100);pfbars.innerHTML+=`<div><div class="fblbl"><span class="fbn">${FAM[f]||f}</span><span class="fbp">${pct}%</span></div><div class="fbtrack"><div class="fbfill ${cls[i]}" id="fb${i}" style="width:0%"></div></div></div>`;});
+  setTimeout(()=>tops.forEach(([,sc],i)=>{const pct=Math.round((sc/mx)*100);const el=document.getElementById(`fb${i}`);if(el)el.style.width=pct+'%';}),200);
+  const allTraits=[...(TRAITS[tops[0][0]]||[]),...(TRAITS[tops[1]?tops[1][0]:'']||[])].filter(Boolean).slice(0,5);
+  document.getElementById('pftraits').innerHTML=allTraits.map(t=>`<span class="ttag">${t}</span>`).join('');
+  document.getElementById('pfdesc').textContent=DESCS[t1]||'You are yours, entirely.';
+}
+
+function showPicks(){
+  showSc('sc-picks');
+  const{safe,bold}=window._pf;
+  const c=document.getElementById('pkcards');c.innerHTML='';
+  [[safe,'safe','Your Safe Harbour','The one you will reach for again and again.'],[bold,'bold','Your Bold Departure','The one that surprises you — and turns out to be yours all along.']].forEach(([fr,type,tag,why])=>{
+    if(!fr)return;
+    const imgHTML=fr.img
+      ?`<div class="pkimg-wrap"><img class="pkimg" src="${fr.img}" alt="${fr.n}" onerror="this.parentElement.innerHTML='<div class=\\'pkimg-placeholder\\'><svg viewBox=\\'0 0 40 60\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1\\'><rect x=\\'10\\' y=\\'20\\' width=\\'20\\' height=\\'32\\' rx=\\'3\\'/><rect x=\\'14\\' y=\\'12\\' width=\\'12\\' height=\\'10\\' rx=\\'2\\'/><rect x=\\'17\\' y=\\'8\\' width=\\'6\\' height=\\'6\\' rx=\\'1\\'/></svg></div>'"></div>`
+      :`<div class="pkimg-wrap"><div class="pkimg-placeholder"><svg viewBox='0 0 40 60' fill='none' stroke='currentColor' stroke-width='1'><rect x='10' y='20' width='20' height='32' rx='3'/><rect x='14' y='12' width='12' height='10' rx='2'/><rect x='17' y='8' width='6' height='6' rx='1'/></svg></div></div>`;
+    c.innerHTML+=`<div class="pkcard">
+      <div class="pkcdhdr"><span class="pktag ${type}">${tag}</span><span class="pkbtag">${fr.b}</span></div>
+      <div class="pkbody">
+        ${imgHTML}
+        <div class="pkdetails">
+          <p class="pkhouse">${fr.h}</p>
+          <h3 class="pkname">${fr.n}</h3>
+          <p class="pkconcen">${fr.c}</p>
+          <div class="pknotes">${fr.notes.map(n=>`<span class="ntag">${n}</span>`).join('')}</div>
+          <p class="pkwhy">${why}</p>
+          <p class="pkmood">${fr.mood}</p>
+        </div>
+      </div>
+    </div>`;
+  });
+}
+</script>
+</body>
+</html>
+Displaying zynos_quiz-2.html.
